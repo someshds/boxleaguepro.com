@@ -3,9 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <script defer src="/privacy-consent.js"></script>
+  <script defer src="/promos.js"></script>
+  <script src="/instant-signup.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BoxLeague Pro</title>
-  <meta name="description" content="Free app for organising box league matches. Find times, book matches, share with your club.">
+  <title>BoxLeague Pro app | Book box league matches</title>
+  <meta name="description" content="Book box league matches in the BoxLeague Pro app. Find times, coordinate availability, and share with your tennis, padel, squash, racketball or badminton club.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://boxleaguepro.com/app.html">
+  <meta property="og:title" content="BoxLeague Pro app | Book box league matches">
+  <meta property="og:description" content="Book box league matches in the BoxLeague Pro app. Find times, coordinate availability, and share with your tennis, padel, squash, racketball or badminton club.">
+  <meta property="og:image" content="https://boxleaguepro.com/images/hero-banner-sm.jpg">
+  <meta property="og:url" content="https://boxleaguepro.com/app.html">
+  <meta property="og:type" content="website">
   <meta name="theme-color" content="#1e3a8a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -64,7 +73,8 @@
     .btn-email:hover { background: rgba(255,255,255,0.25); }
     .btn-email:active { transform: scale(0.98); }
     .auth-toggle { margin-top: 12px; font-size: 15px; color: rgba(255,255,255,0.7); }
-    .auth-toggle a { color: #fff; text-decoration: underline; cursor: pointer; font-weight: 600; }
+    .auth-toggle a, .auth-toggle button.link-action { color: #fff; text-decoration: underline; cursor: pointer; font-weight: 600; }
+    button.link-action { background: none; border: none; padding: 0; margin: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
     .auth-error { background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); color: #fecaca; padding: 10px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 12px; display: none; text-align: left; }
     .auth-footer { margin-top: 32px; font-size: 14px; color: rgba(255,255,255,0.5); }
     .auth-footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
@@ -321,8 +331,8 @@
     .q-btn-back { display: block; width: 100%; padding: 12px; border-radius: 14px; background: none; color: #6b7280; font-size: 16px; font-weight: 600; border: none; cursor: pointer; margin-top: 8px; }
     .q-btn-back:hover { color: #1a1a1a; }
     .q-skip { text-align: center; margin-top: 16px; }
-    .q-skip a { color: rgba(255,255,255,0.6); font-size: 14px; cursor: pointer; text-decoration: underline; }
-    .q-skip a:hover { color: rgba(255,255,255,0.9); }
+    .q-skip a, .q-skip button.link-action { color: rgba(255,255,255,0.6); font-size: 14px; cursor: pointer; text-decoration: underline; }
+    .q-skip a:hover, .q-skip button.link-action:hover { color: rgba(255,255,255,0.9); }
     .q-search-results { max-height: 200px; overflow-y: auto; margin-top: 8px; }
     .q-search-item { padding: 14px 16px; border-radius: 10px; border: 1px solid #e5e7eb; margin-bottom: 6px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.15s; }
     .q-search-item:hover { background: #eff6ff; border-color: #3884F4; }
@@ -478,6 +488,8 @@
     /* ── Toast ── */
     .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--primary-dark); color: #fff; padding: 12px 22px; border-radius: 24px; font-size: 14px; font-weight: 600; z-index: 10001; opacity: 0; transition: opacity 0.25s; pointer-events: none; white-space: normal; max-width: calc(100vw - 32px); text-align: center; }
     .toast.show { opacity: 1; }
+    .verify-email-write-hint { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10050; display: none; width: calc(100vw - 32px); max-width: 420px; padding: 14px 14px 12px; border-radius: 12px; background: #eff6ff; color: #1e3a8a; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18); font-size: 14px; line-height: 1.45; }
+    .verify-email-write-hint-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     /* v4.16.9: swap full <-> abbreviated team names by viewport. Both
        spans are rendered in the DOM; CSS picks which one is visible
        so the swap happens live on resize without re-rendering. */
@@ -645,7 +657,7 @@
 
   <div class="auth-form">
     <div class="auth-error" id="auth-error"></div>
-    <input class="fi" id="auth-name" type="text" placeholder="Your full name (e.g. Grant de Swardt)" style="display:none">
+    <input class="fi" id="auth-name" type="text" placeholder="Your full name (e.g. Alex Taylor)" style="display:none">
     <input class="fi" id="auth-email" type="email" placeholder="Email address">
     <input class="fi" id="auth-password" type="password" placeholder="Password (min 6 characters)">
     <label id="auth-gdpr" style="display:none;color:rgba(255,255,255,0.85);font-size:13px;line-height:1.5;margin:8px 0 12px;text-align:left;cursor:pointer">
@@ -656,9 +668,9 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
       <span id="btn-email-text">Sign in with Email</span>
     </button>
-    <div style="margin-top:10px"><a onclick="resetPassword()" style="color:rgba(255,255,255,0.7);font-size:13px;cursor:pointer;text-decoration:underline">Forgot password?</a></div>
+    <div style="margin-top:10px"><button type="button" class="link-action" onclick="resetPassword()" style="color:rgba(255,255,255,0.7);font-size:13px">Forgot password?</button></div>
     <div class="auth-toggle" id="auth-toggle">
-      Don't have an account? <a onclick="toggleAuthMode()">Create one</a>
+      Don't have an account? <button type="button" class="link-action" onclick="toggleAuthMode()">Create one</button>
     </div>
     <button class="btn btn-primary btn-full" id="btn-organiser-signup" onclick="beginOrganiserSignup()" style="margin-top:14px;background:#0f766e">Set up a club</button>
   </div>
@@ -733,9 +745,11 @@
         </div>
       </div>
       <div class="self-service-error" id="self-club-error" role="alert"></div>
+      <div id="self-club-held" class="self-service-note" style="display:none" role="status"></div>
       <button class="btn btn-primary btn-full" id="self-club-submit" onclick="submitSelfServiceClub()" style="margin-top:16px">Create club and continue</button>
       <div id="self-service-review-note" class="self-service-note" style="display:none">Local review mode: the wizard is complete, but live club creation stays disabled until the authenticated server endpoint is approved and deployed.</div>
     </div>
+    <div class="blp-promo-host" data-blp-promo data-blp-promo-view="club-create"></div>
   </div>
 </div>
 
@@ -751,7 +765,8 @@
   </div>
   <div class="q-body">
     <div class="q-card" id="q-card"></div>
-    <div class="q-skip"><a onclick="skipGuided()">I know what I'm doing — skip to full app</a></div>
+    <div class="q-skip"><button type="button" class="link-action" onclick="skipGuided()">I know what I'm doing — skip to full app</button></div>
+    <div class="blp-promo-host" data-blp-promo data-blp-promo-view="guided"></div>
   </div>
 </div>
 
@@ -767,7 +782,7 @@
     <div style="font-size:36px;margin-bottom:8px">&#127934;</div>
     <div class="welcome-title">BoxLeague Pro</div>
     <div class="welcome-subtitle" id="welcome-subtitle">What would you like to play?</div>
-    <div id="welcome-home-club" style="display:none;margin-top:8px;font-size:13px;color:rgba(255,255,255,0.8)">&#127968; <span id="welcome-home-club-name"></span> &middot; <a onclick="showScreen('onboarding')" style="color:#93c5fd;cursor:pointer;text-decoration:underline">change</a></div>
+    <div id="welcome-home-club" style="display:none;margin-top:8px;font-size:13px;color:rgba(255,255,255,0.8)">&#127968; <span id="welcome-home-club-name"></span> &middot; <button type="button" class="link-action" onclick="showScreen('onboarding')" style="color:#93c5fd">change</button></div>
   </div>
   <div class="welcome-body">
     <!-- v4.8.0: Scoped-club content — shown when ?club=<slug> is in the URL.
@@ -860,6 +875,7 @@
     <!-- v4.14.7: "Got a league code? Join with code" link removed — codes are legacy now,
          everyone joins via club links. -->
     <div class="welcome-existing" style="display:none"></div>
+    <div class="blp-promo-host" data-blp-promo data-blp-promo-view="welcome"></div>
   </div>
 </div>
 
@@ -910,8 +926,9 @@
     </div>
 
     <div style="text-align:center;margin-top:16px">
-      <a onclick="skipOnboarding()" style="color:#6b7280;font-size:13px;cursor:pointer;text-decoration:underline">Skip for now</a>
+      <button type="button" class="link-action" onclick="skipOnboarding()" style="color:#6b7280;font-size:13px">Skip for now</button>
     </div>
+    <div class="blp-promo-host" data-blp-promo data-blp-promo-view="onboarding"></div>
   </div>
 </div>
 
@@ -1150,6 +1167,7 @@
         <button class="btn btn-primary btn-full" onclick="enterCreatedLeague()" style="font-size:16px;padding:14px">Continue to League &rarr;</button>
       </div>
     </div>
+    <div class="blp-promo-host" data-blp-promo data-blp-promo-view="browse"></div>
   </div>
 </div>
 
@@ -1178,7 +1196,7 @@
       <div class="wizard-step-title">What's your full name?</div>
       <div class="wizard-step-desc">Use your first and last name — this is how other players will see you in the league.</div>
       <div class="fg">
-        <input class="fi" id="wiz-name" placeholder="e.g. Grant de Swardt" style="font-size:20px;text-align:center;font-weight:700">
+        <input class="fi" id="wiz-name" placeholder="e.g. Alex Taylor" style="font-size:20px;text-align:center;font-weight:700">
       </div>
       <div class="wizard-nav">
         <button class="btn btn-primary btn-full" onclick="wizNext(0)" style="font-size:17px;padding:14px">Next &rarr;</button>
@@ -1241,6 +1259,7 @@
       </div>
     </div>
 
+    <div class="blp-promo-host" data-blp-promo data-blp-promo-view="wizard"></div>
   </div>
 </div>
 
@@ -1391,7 +1410,7 @@
           <div class="card-title" id="setup-new-group-title" style="margin-bottom:12px">New Team</div>
           <div class="fg">
             <label class="fl">Player 1 <span style="font-weight:400;text-transform:none">(full name)</span></label>
-            <input class="fi" id="inp-gplayer1" placeholder="e.g. Grant de Swardt">
+            <input class="fi" id="inp-gplayer1" placeholder="e.g. Alex Taylor">
           </div>
           <div class="fg" id="fg-gplayer2">
             <label class="fl">Player 2 <span style="font-weight:400;text-transform:none">(full name)</span></label>
@@ -1722,6 +1741,8 @@
 
   </div>
 
+  <div class="blp-promo-host" data-blp-promo data-blp-promo-view="availability" data-blp-promo-sync="tab"></div>
+
   <!-- Footer -->
   <div class="aifa-footer">
     <div class="aifa-footer-brand">Made by Grant de Swardt &middot; <a href="https://aifusionautomations.com">AI Fusion Automations</a></div>
@@ -1735,7 +1756,7 @@
       <button type="button" onclick="BoxLeagueConsent.show()" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0">Cookie choices</button>
     </div>
     <div class="aifa-footer-contact">
-      <a href="mailto:grant@aifusionautomations.com">grant@aifusionautomations.com</a> &nbsp;&middot;&nbsp; <a href="tel:+447782219066">+44 7782 219066</a>
+      <a href="mailto:grant@boxleaguepro.net">grant@boxleaguepro.net</a> &nbsp;&middot;&nbsp; <a href="tel:+447782219066">+44 7782 219066</a>
     </div>
     <div class="aifa-footer-version">BoxLeague Pro v4.17.0 · Build 20260905c</div>
   </div>
@@ -1949,7 +1970,7 @@
         </div>
         <ul style="font-size:14px;color:#374151;line-height:1.8;padding-left:20px;margin:0">
           <li><strong>Auto-generate team names</strong> &mdash; when adding a doubles team, just enter Player 1 and Player 2. The team name is created automatically as &ldquo;Player 1 &amp; Player 2&rdquo;</li>
-          <li><strong>Full name placeholders</strong> &mdash; forms now suggest full names (e.g. &ldquo;Grant de Swardt&rdquo;) so teams are consistent across the league</li>
+          <li><strong>Full name placeholders</strong> &mdash; forms now suggest full names (e.g. &ldquo;Alex Taylor&rdquo;) so teams are consistent across the league</li>
           <li><strong>Smarter singles leagues</strong> &mdash; Player 2 field hides automatically for singles leagues</li>
           <li><strong>Customer services number added</strong> &mdash; <a href="tel:+447782219066">+44 7782 219066</a> visible in the footer, new Contact Us menu item with phone, email, and website</li>
           <li><strong>Admin console redesigned</strong> &mdash; user cards now show player name, partners (doubles and mixed separately), and club. League cards have a Manage button that expands to show all teams and members</li>
@@ -1985,7 +2006,7 @@
         <ul style="font-size:14px;color:#374151;line-height:1.8;padding-left:20px;margin:0">
           <li><strong>Fix: super admins are no longer auto-joined to leagues they seed</strong> &mdash; when the super admin created leagues on behalf of a club they don&rsquo;t play at, the creation code was writing them into <code>/leagues/{id}/members</code> AND <code>/userLeagues/{uid}</code>, so every seeded league ended up in their personal &ldquo;Your Leagues&rdquo; list and they appeared as a member of the roster. Both <code>createLeagueInClub()</code> and the scoped mirror <code>scopedSubmitCreateLeague()</code> now detect super-admin-only creators (<code>isAdmin() &amp;&amp; !_clubAdminFor.includes(clubId)</code>) and skip those writes entirely</li>
           <li><strong>Local club organisers are unaffected</strong> &mdash; they&rsquo;re still auto-joined to their own club&rsquo;s leagues, because they typically play in them. Only the super-admin-seeding path is silenced</li>
-          <li><strong>Ghost cleanup</strong> &mdash; 9 pre-existing ghost memberships (Grant at East Grinstead Tennis, Squash &amp; Racketball Club) swept from <code>/leagues/{lid}/members</code> and <code>/userLeagues/{uid}</code> via the Firebase Admin SDK. League info, organiserUid, and all legitimate members are untouched</li>
+          <li><strong>Ghost cleanup</strong> &mdash; 9 pre-existing ghost memberships at East Grinstead Tennis, Squash &amp; Racketball Club swept from <code>/leagues/{lid}/members</code> and <code>/userLeagues/{uid}</code> via the Firebase Admin SDK. League info, organiserUid, and all legitimate members are untouched</li>
           <li><strong>Activity log marker:</strong> super-admin-seeded creates now log as <code>create_league_super_seed</code> / <code>create_league_scoped_super_seed</code> so future audits can distinguish them from normal creates</li>
         </ul>
       </div>
@@ -2020,8 +2041,8 @@
         </div>
         <ul style="font-size:14px;color:#374151;line-height:1.8;padding-left:20px;margin:0">
           <li><strong>Fix: Ladies Singles Premier now shows the SINGLES badge</strong> &mdash; the scoped club welcome had its own local badge helper that only looked at the explicit <code>format</code> field, so legacy leagues (created before v4.7.3) fell through to DOUBLES even when the name said "Singles". Scoped badges now use the same full detection the rest of the app uses (format &rarr; sport &rarr; name heuristic)</li>
-          <li><strong>Fix: email keys are now always lowercased</strong> &mdash; <code>sanitizeEmail</code> previously only replaced dots, so signing in as <code>Grant@x.com</code> vs <code>grant@x.com</code> would write to two different Firebase keys, orphaning the second membership. Now trimmed + lowercased + null-safe. One legacy inline duplicate in <code>adminDeleteUser</code> was also routed through the helper</li>
-          <li><strong>Fix: super admin check is now case-insensitive</strong> &mdash; <code>isAdmin()</code> used a literal <code>.includes(currentUser.email)</code>, so Grant would lose super-admin if his email came back mixed case from a future auth provider. Normalised to lowercase before comparing</li>
+          <li><strong>Fix: email keys are now always lowercased</strong> &mdash; <code>sanitizeEmail</code> previously only replaced dots, so signing in as <code>Alex@x.com</code> vs <code>alex@x.com</code> would write to two different Firebase keys, orphaning the second membership. Now trimmed + lowercased + null-safe. One legacy inline duplicate in <code>adminDeleteUser</code> was also routed through the helper</li>
+          <li><strong>Fix: super admin check is now case-insensitive</strong> &mdash; <code>isAdmin()</code> used a literal <code>.includes(currentUser.email)</code>, so the super admin would lose access if the email came back mixed case from a future auth provider. Normalised to lowercase before comparing</li>
           <li><strong>Defense-in-depth permission gates</strong> on <code>removeMember</code>, <code>resetLeagueData</code>, <code>unbookMatch</code>, and <code>clearAllComments</code>. These were previously only protected by the UI, meaning a player on the browser console could still trigger them. They now all check <code>isAdmin()</code> or league organiser role before touching Firebase. Players can still cancel their own bookings via <code>unbookMatch</code></li>
           <li><strong>No data migration needed</strong> &mdash; existing keys were already lowercase in practice (Google auth normalises), so this release is safe to hot-deploy. Bill's league, the scoped sandbox, and all existing memberships work exactly as before</li>
         </ul>
@@ -2032,7 +2053,7 @@
           <span style="background:#fee2e2;color:#b91c1c;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700">ADMIN ROLES</span>
         </div>
         <ul style="font-size:14px;color:#374151;line-height:1.8;padding-left:20px;margin:0">
-          <li><strong>Single super admin</strong> &mdash; <code>grantdeswardt@gmail.com</code> is now the only global admin with override rights on every club. All other organisers are local club admins only &mdash; they can manage their own club but have no access to other clubs, global settings, or the admin console</li>
+          <li><strong>Single super admin</strong> &mdash; the BoxLeague Pro team is now the only global admin with override rights on every club. All other organisers are local club admins only &mdash; they can manage their own club but have no access to other clubs, global settings, or the admin console</li>
           <li><strong>Firebase security rules tightened</strong> &mdash; <code>/clubs</code>, <code>/clubAdmins</code>, <code>/clubApplications</code>, <code>/userLeagues</code> and <code>/activityLog</code> all now check against the single super admin email. Local club admins are unaffected &mdash; they continue to manage their own club through the Club Organiser Tools panel</li>
         </ul>
       </div>
@@ -2054,7 +2075,7 @@
           <li><strong>Player onboarding on scoped club links</strong> &mdash; when you land on a <code>?club=</code> link for the first time, your league list is split into <em>Your Leagues</em> (with a green &#10003; JOINED tag) and <em>Join a League</em>. Brand-new players see a &#128075; welcome card prompting them to tap and join. No more hunting for the right league or not knowing whether your organiser has added you already</li>
           <li><strong>Club admins can now delete leagues in their club</strong> &mdash; every league card in the scoped welcome has a small &#128465; button when you're a club organiser. Delete still asks for two confirmations and cascades through <code>/leagues</code>, <code>/clubLeagues</code>, <code>/userLeagues</code>, <code>/leagueIndex</code> and <code>/codes</code> properly</li>
           <li><strong>Manage Organisers modal</strong> &mdash; new button in the Club Organiser Tools panel. Lists every current club admin for your club, lets you add new ones by email, and remove any organiser (except yourself). Promotes or demotes are live &mdash; the next time that person signs in they get the Club Organiser Tools panel automatically. All changes are logged to the activity feed</li>
-          <li><strong>Super admin badge</strong> &mdash; the scoped welcome now shows a purple <em>SUPER ADMIN</em> pill when you're signed in as the global admin (grantdeswardt@gmail.com). Makes it obvious when you're viewing someone's club with full override rights vs. just as a club organiser</li>
+          <li><strong>Super admin badge</strong> &mdash; the scoped welcome now shows a purple <em>SUPER ADMIN</em> pill when you're signed in as the BoxLeague Pro team. Makes it obvious when you're viewing someone's club with full override rights vs. just as a club organiser</li>
         </ul>
       </div>
       <div style="margin-bottom:20px">
@@ -2064,7 +2085,7 @@
         </div>
         <ul style="font-size:14px;color:#374151;line-height:1.8;padding-left:20px;margin:0">
           <li><strong>Club sandbox links</strong> — every club now gets its own short link like <code>?club=east-grinstead-tennis</code>. Players who click it land straight in their club's welcome screen with their box leagues and mix-ins listed and nothing from other clubs in the way. No more hunting through the clubs list</li>
-          <li><strong>Apply to add your club</strong> — a new public form at <a href="/apply.html">/apply.html</a> lets organisers request a club sandbox in 30 seconds. We review the application and send a dedicated link back by email</li>
+          <li><strong>Apply to add your club</strong> — a new public form at <a href="/apply.html">/apply.html</a> lets organisers request a club sandbox in about 2 minutes. We review the application and send a dedicated link back by email</li>
           <li><strong>Club organiser tools</strong> — if you're a designated clubAdmin, the scoped welcome shows a <em>Club Organiser Tools</em> panel with one-tap <em>New League</em>, <em>Bulk Add Players</em> and <em>Share Club Link</em> buttons. No need to understand the admin console</li>
           <li><strong>Bulk add players</strong> — paste a list of players (or doubles teams with <code>&amp;</code>) into a league in one go. Supports name-only, name+email, and team pairings like <code>Jane, jane@x.com &amp; Bob, bob@x.com</code></li>
           <li><strong>Admin: club provisioning panel</strong> — create new slug-keyed club sandboxes, assign clubAdmins by email, and attach slugs to existing push-key clubs (so Bill's existing league keeps working with a friendlier share link)</li>
@@ -2212,9 +2233,9 @@
         <span style="font-size:22px">&#128222;</span>
         <span>+44 7782 219066</span>
       </a>
-      <a href="mailto:grant@aifusionautomations.com" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;text-decoration:none;color:#1d4ed8;font-weight:600;font-size:15px;margin-bottom:12px">
+      <a href="mailto:grant@boxleaguepro.net" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;text-decoration:none;color:#1d4ed8;font-weight:600;font-size:15px;margin-bottom:12px">
         <span style="font-size:22px">&#9993;</span>
-        <span>grant@aifusionautomations.com</span>
+        <span>grant@boxleaguepro.net</span>
       </a>
       <a href="https://aifusionautomations.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:#faf5ff;border:1px solid #e9d5ff;border-radius:12px;text-decoration:none;color:#7e22ce;font-weight:600;font-size:15px">
         <span style="font-size:22px">&#127760;</span>
@@ -2310,7 +2331,7 @@
       </div>
       <div id="profile-email" style="font-size:12px;color:#9ca3af;text-align:center;margin-bottom:12px"></div>
       <div style="font-size:13px;font-weight:600;color:#6b7280;margin-bottom:4px">Player Name</div>
-      <input class="fi" id="profile-name" placeholder="Your full name (e.g. Grant de Swardt)" style="margin-bottom:12px">
+      <input class="fi" id="profile-name" placeholder="Your full name (e.g. Alex Taylor)" style="margin-bottom:12px">
       <div id="profile-partner-wrap">
         <!-- v4.7.0: two partner fields — doubles vs mixed doubles -->
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
@@ -2380,7 +2401,7 @@
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
         <div style="display:flex;gap:12px;align-items:start">
           <div style="min-width:28px;height:28px;border-radius:50%;background:#3884F4;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">1</div>
-          <div><div style="font-size:14px;font-weight:600;color:#1a1a1a">Get your club set up</div><div style="font-size:13px;color:#6b7280">Apply at <a href="/apply.html" style="color:#2563eb;text-decoration:underline">/apply.html</a> and we email back a dedicated club link. Existing clubs already have one &mdash; ask your organiser to share it.</div></div>
+          <div><div style="font-size:14px;font-weight:600;color:#1a1a1a">Get your club set up</div><div id="help-setup-step-copy" style="font-size:13px;color:#6b7280">Set up your club at <a href="/apply.html" style="color:#2563eb;text-decoration:underline">/apply.html</a> &mdash; about 2 minutes. Your club is set up automatically, usually within minutes, and we email you a dedicated club link. Existing clubs already have one &mdash; ask your organiser to share it.</div></div>
         </div>
         <div style="display:flex;gap:12px;align-items:start">
           <div style="min-width:28px;height:28px;border-radius:50%;background:#3884F4;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">2</div>
@@ -2402,7 +2423,7 @@
       <div style="font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:10px">Feedback &amp; Support</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
         <button type="button" onclick="closeHelp();openFeedback()" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#f1f5f9;border-radius:8px;font-size:13px;font-weight:600;color:#1e293b;border:1px solid #e2e8f0;cursor:pointer">&#128172; Feedback</button>
-        <a href="mailto:grant@aifusionautomations.com" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#f1f5f9;border-radius:8px;font-size:13px;font-weight:600;color:#1e293b;text-decoration:none;border:1px solid #e2e8f0">&#9993; Email Us</a>
+        <a href="mailto:grant@boxleaguepro.net" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#f1f5f9;border-radius:8px;font-size:13px;font-weight:600;color:#1e293b;text-decoration:none;border:1px solid #e2e8f0">&#9993; Email Us</a>
         <a href="tel:+447782219066" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#f1f5f9;border-radius:8px;font-size:13px;font-weight:600;color:#1e293b;text-decoration:none;border:1px solid #e2e8f0">&#128222; Call</a>
       </div>
 
@@ -2420,9 +2441,9 @@
           ["What is BoxLeague Pro?", "A free web app for organising box league matches and friendly mix-in games for any racquet sport \u2014 tennis, padel, squash, racketball, and badminton."],
           ["Is it really free?", "Yes, 100% free forever. No premium tiers, no player limits, no hidden fees. Every feature is available to everyone."],
           ["Do I need to download an app?", "No. BoxLeague Pro runs in your browser on any device \u2014 phone, tablet, or desktop. Just visit boxleaguepro.com and sign in."],
-          ["What sports does it support?", "Tennis, padel, squash, racketball, badminton, and any other racquet sport. Padel is doubles only; other sports can use singles, doubles, or mixed doubles where appropriate."],
+          ["What sports does it support?", "Tennis, padel, squash, racketball and badminton. Padel is doubles only; other sports can use singles, doubles, or mixed doubles where appropriate."],
           ["What is a \u201cclub sandbox\u201d or \u201cclub link\u201d?", "Every club on BoxLeague Pro gets its own short link like boxleaguepro.com/app.html?club=east-grinstead-tennis. When players click it they land straight on their club's own welcome screen with their leagues and mix-in games \u2014 nothing from other clubs in the way. Your club organiser can share this one link in a WhatsApp group and everyone lands in the right place."],
-          ["How do I get my club added to BoxLeague Pro?", "Fill in the 30-second form at boxleaguepro.com/apply.html. We review the application, create a club sandbox for you, and email you back a dedicated club link. Once you're set up as the club organiser you can create leagues, bulk add players, and invite other organisers yourself \u2014 no technical help needed."],
+          ["How do I get my club added to BoxLeague Pro?", "Fill in the form at boxleaguepro.com/apply.html \u2014 it takes about 2 minutes. Your club is set up automatically, usually within minutes, and we email you the link. Some requests are held for a quick review. Once you're set up as the club organiser you can create leagues, bulk add players, and invite other organisers yourself \u2014 no technical help needed."],
           ["How do I create a box league at my club?", "If you're a club organiser, open your club link (see above), tap the \u201cClub Organiser Tools\u201d panel at the top of your welcome screen, then \u201cNew League\u201d. Pick a format (Singles, Doubles, or Mixed Doubles), name it, and you're done. Bulk add your players in one paste, or share the invite link so they join themselves."],
           ["How do players join my league?", "Three ways: (1) share your club link \u2014 players land on your club sandbox and tap \u201cJOIN\u201d on any open league; (2) share the league-specific invite link; or (3) bulk add them from the Club Organiser Tools panel. Players who already have a BoxLeague Pro account get added instantly; new players sign in once and they're in."],
           ["Can I run multiple leagues at my club?", "Yes. Each club can have unlimited leagues \u2014 e.g. Men\u2019s Singles Box 1, Mixed Doubles Box 2, Ladies\u2019 Box 3, etc. Every league your club runs shows up on the same club welcome screen so players don't have to hunt."],
@@ -2436,13 +2457,16 @@
           ["Can I add other club organisers?", "Yes. In your Club Organiser Tools panel, tap \u201cManage Organisers\u201d. You can add other organisers by email (they need to have signed into BoxLeague Pro at least once), and remove them too. Promotes and demotes are live \u2014 the next time that person signs in they see the Club Organiser Tools panel automatically."],
           ["Can I remove a player?", "Yes. Club organisers can remove players from a league via the Members section on the Setup tab. This also cleans up their team, availability, and any booked matches."],
           ["Can I delete a league?", "Club organisers can delete any league in their own club \u2014 tap the small bin icon next to the league name on your club welcome screen. Delete asks for two confirmations and cascades through all of /leagues, /clubLeagues, /userLeagues, /leagueIndex and /codes properly, so there's no orphaned data."],
-          ["What roles exist? Who can do what?", "Three tiers. (1) <strong>Player</strong> \u2014 joins leagues, marks availability, plays matches. (2) <strong>Club Organiser</strong> \u2014 everything a player can do, plus creates leagues, bulk adds players, deletes leagues in their own club, and manages other club organisers for their own club. (3) <strong>Super Admin</strong> (just one, grantdeswardt@gmail.com) \u2014 global override for support and troubleshooting across all clubs. Club organisers have no access to any club other than their own."],
+          ["What roles exist? Who can do what?", "Three tiers. (1) <strong>Player</strong> \u2014 joins leagues, marks availability, plays matches. (2) <strong>Club Organiser</strong> \u2014 everything a player can do, plus creates leagues, bulk adds players, deletes leagues in their own club, and manages other club organisers for their own club. (3) <strong>Super Admin</strong> (the BoxLeague Pro team) \u2014 global override for support and troubleshooting across all clubs. Club organisers have no access to any club other than their own."],
           ["Who can see my availability?", "Only members of the same league can see your availability. Your data is never shared publicly and never shared with players in other leagues or clubs."],
           ["Is my data secure?", "Yes. BoxLeague Pro runs on Firebase with Google-backed authentication. Every read and write is checked against per-club permission rules so players can only see their own club's data."],
-          ["Can I delete my account?", "Yes. Contact us at grant@aifusionautomations.com and we\u2019ll remove your data. You can also use the Feedback &amp; Support button in the menu to request data deletion."],
+          ["Can I delete my account?", "Yes. Contact us at grant@boxleaguepro.net and we\u2019ll remove your data. You can also use the Feedback &amp; Support button in the menu to request data deletion."],
           ["Who built BoxLeague Pro?", "BoxLeague Pro is built by AI Fusion Automations, a UK-based software company. We build custom apps, AI automations, and business software."],
           ["How do I book a court?", "If your club organiser has added a court booking URL to the league Settings, a \u201cBook a Court\u201d button appears on match and open-game screens linking directly to your club\u2019s booking system."]
         ];
+        if (typeof BoxLeagueInstantSignup !== 'undefined' && BoxLeagueInstantSignup.withInstantHelpFaqs) {
+          faqs = BoxLeagueInstantSignup.withInstantHelpFaqs(faqs);
+        }
         var html = '';
         faqs.forEach(function(f){
           html += '<div style="border-bottom:1px solid #e2e8f0" onclick="var a=this.querySelector(\'.faq-ans\');var ar=this.querySelector(\'.faq-ar\');if(a.style.maxHeight){a.style.maxHeight=null;a.style.padding=\'0\';ar.style.transform=\'rotate(0)\'}else{a.style.maxHeight=a.scrollHeight+20+\'px\';a.style.padding=\'0 0 12px\';ar.style.transform=\'rotate(180deg)\'}">' +
@@ -2463,6 +2487,7 @@
           — free for clubs.
         </div>
       </div>
+      <div class="blp-promo-host" data-blp-promo data-blp-promo-view="help"></div>
     </div>
   </div>
 </div>
@@ -2495,6 +2520,13 @@
 
 <!-- ── Toast ── -->
 <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+<div id="verify-email-write-hint" class="verify-email-write-hint" role="status">
+  <div id="verify-email-write-hint-text"></div>
+  <div class="verify-email-write-hint-actions">
+    <button type="button" class="btn btn-secondary btn-sm" id="verify-email-write-resend" onclick="resendUnverifiedEmailWriteHint()">Resend verification email</button>
+    <button type="button" class="btn btn-primary btn-sm" id="verify-email-write-refresh" onclick="refreshUnverifiedEmailWriteHint()">I've verified</button>
+  </div>
+</div>
 
 <!-- ══════════════════════════════════════════════════════
      v4.8.0 — SCOPED CLUB MODALS
@@ -2520,10 +2552,10 @@
   </div>
   <div id="scoped-create-league-club-hint" style="font-size:12px;color:#6b7280;margin-bottom:14px;padding:8px 12px;background:#f0f9ff;border-radius:8px"></div>
 
-  <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">League name <span style="color:#b91c1c">*</span></label>
+  <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">League name <span style="color:#b91c1c">(required)</span></label>
   <input type="text" id="scoped-cl-name" placeholder="e.g. Men's Doubles Box 3" style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:15px;margin-bottom:10px" oninput="scopedAutoDetectFormat()">
 
-  <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Format <span style="color:#b91c1c">*</span></label>
+  <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Format <span style="color:#b91c1c">(required)</span></label>
   <select id="scoped-cl-format" style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:15px;margin-bottom:10px" onchange="this.dataset.userTouched='1';syncScopedSportFormat()">
     <option value="singles">Singles (1 vs 1)</option>
     <option value="doubles" selected>Doubles (2 vs 2)</option>
@@ -2558,7 +2590,7 @@
   </div>
   <div style="font-size:12px;color:#6b7280;margin-bottom:14px">Paste players one per line. Each line is a <strong>full name</strong> (first + last), or <code>full name, email</code>. For doubles, write teams as <code>Jane Doe &amp; John Smith</code> or <code>Jane Doe, jane@x.com &amp; John Smith, john@y.com</code>. Full names matter — they keep "Mike A" separate from "Mike B" once your club grows past one box.</div>
 
-  <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Default league <span style="color:#b91c1c">*</span></label>
+  <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Default league <span style="color:#b91c1c">(required)</span></label>
   <select id="scoped-ba-league" onchange="syncScopedBulkAddFormat()" style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:15px;margin-bottom:12px"></select>
   <div style="font-size:11px;color:#6b7280;margin-bottom:12px">Used for any line that isn't under a <code>[Box Name]</code> header. To split a roster across multiple boxes, see below.</div>
 
@@ -2572,7 +2604,7 @@
   <details style="margin-bottom:12px">
     <summary style="cursor:pointer;font-size:12px;font-weight:800;color:#334155">Advanced: paste list instead</summary>
     <div style="font-size:11px;color:#64748b;margin:8px 0">Use this for large rosters or to split players across boxes with <code>[Box Name]</code> headers.</div>
-  <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Players <span style="color:#b91c1c">*</span></label>
+  <label style="font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:4px">Players <span style="color:#b91c1c">(required)</span></label>
   <textarea id="scoped-ba-text" placeholder="[Box 1]&#10;Jane Doe &amp; John Smith&#10;Sarah Lee, sarah@x.com &amp; Tom Brown, tom@y.com&#10;&#10;[Box 2]&#10;Alex Chen &amp; Maria Patel&#10;Mike Hawkins &amp; Olly Reid" style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:monospace;min-height:200px;margin-bottom:10px"></textarea>
   <div style="font-size:11px;color:#6b7280;margin-bottom:14px"><strong>Tip:</strong> add <code>[Box Name]</code> headers in your paste to split players across multiple boxes in one go. Box names must match leagues that already exist at this club.</div>
   </details>
@@ -2705,6 +2737,8 @@ const FIREBASE_READY = !FIREBASE_CONFIG.apiKey.includes('REPLACE');
 const APP_CHECK_SITE_KEY = '';
 let app, auth, db;
 
+let appCheck = null;
+
 if (FIREBASE_READY) {
   app = firebase.initializeApp(FIREBASE_RUNTIME_CONFIG);
   try {
@@ -2724,6 +2758,9 @@ if (FIREBASE_READY) {
   }
   auth = firebase.auth();
   db = firebase.database();
+  if (typeof BoxLeagueInstantSignup !== 'undefined') {
+    appCheck = BoxLeagueInstantSignup.initialiseAppCheck(firebase, app);
+  }
   if (SELF_SERVICE_EMULATOR_MODE) {
     auth.useEmulator('http://127.0.0.1:9098', { disableWarnings: true });
     db.useEmulator('127.0.0.1', 9002);
@@ -4054,7 +4091,7 @@ function adminAttachSlugToExistingClub() {
   const slugErr = provValidateSlug(slug);
   if (slugErr) { res.innerHTML = '<div style="color:#b91c1c">' + esc(slugErr) + '</div>'; return; }
 
-  const pushKey = prompt('Enter the EXISTING club push-key (e.g. -Opqb56SWNahVrr3jc1X) to attach slug "' + slug + '" to:');
+  const pushKey = prompt('Enter the EXISTING club push-key (e.g. -AbCdEfGhIjKlMnOpQrS) to attach slug "' + slug + '" to:');
   if (!pushKey) return;
   const cleanKey = pushKey.trim();
   if (!cleanKey) return;
@@ -4513,6 +4550,11 @@ function showScreen(id) {
   }
   // v4.6.9: sync top bar visibility + location + menu contents with screen change
   try { updateTopBarForScreen(id); } catch (e) { console.warn('[top-bar] updateTopBarForScreen error', e); }
+  try {
+    if (window.BoxLeaguePromos && id === 'app') {
+      window.BoxLeaguePromos.setView(typeof currentTab === 'string' ? currentTab : 'app');
+    }
+  } catch (e) {}
 }
 
 /* ══════════════════════════════════════
@@ -4878,7 +4920,20 @@ const SELF_SERVICE_CREATE_ENABLED = SELF_SERVICE_EMULATOR_MODE ||
 const SELF_SERVICE_CREATE_ENDPOINT = SELF_SERVICE_EMULATOR_MODE
   ? 'http://127.0.0.1:5002/demo-boxleague-pro-self-service/europe-west2/createSelfServiceClub'
   : 'https://europe-west2-boxleague-pro.cloudfunctions.net/createSelfServiceClub';
+// Instant path (used only when INSTANT_SIGNUP_UI is on). createSelfServiceClub stays the default.
+const INSTANT_SIGNUP_CREATE_ENDPOINT = SELF_SERVICE_EMULATOR_MODE
+  ? 'http://127.0.0.1:5002/demo-boxleague-pro-self-service/europe-west2/createInstantClub'
+  : 'https://europe-west2-boxleague-pro.cloudfunctions.net/createInstantClub';
 const SELF_SERVICE_INTENT_KEY = 'blp_signup_intent';
+
+function isInstantSignupUiEnabled() {
+  return typeof BoxLeagueInstantSignup !== 'undefined'
+    && BoxLeagueInstantSignup.isInstantSignupUiEnabled();
+}
+
+function activeClubCreateEndpoint() {
+  return isInstantSignupUiEnabled() ? INSTANT_SIGNUP_CREATE_ENDPOINT : SELF_SERVICE_CREATE_ENDPOINT;
+}
 
 function toggleAuthMode() {
   authMode = authMode === 'signin' ? 'signup' : 'signin';
@@ -4893,12 +4948,12 @@ function toggleAuthMode() {
     nameField.style.display = 'block';
     gdprLabel.style.display = 'block';
     btnText.textContent = 'Create Account';
-    toggle.innerHTML = 'Already have an account? <a onclick="toggleAuthMode()">Sign in</a>';
+    toggle.innerHTML = 'Already have an account? <button type="button" class="link-action" onclick="toggleAuthMode()">Sign in</button>';
   } else {
     nameField.style.display = 'none';
     gdprLabel.style.display = 'none';
     btnText.textContent = 'Sign in with Email';
-    toggle.innerHTML = 'Don\'t have an account? <a onclick="toggleAuthMode()">Create one</a>';
+    toggle.innerHTML = 'Don\'t have an account? <button type="button" class="link-action" onclick="toggleAuthMode()">Create one</button>';
   }
 }
 
@@ -5105,12 +5160,61 @@ function cancelSelfServiceClub() {
   showScreen('welcome');
 }
 
+function showSelfServiceHeldNotice(message) {
+  const heldEl = document.getElementById('self-club-held');
+  if (heldEl) {
+    heldEl.textContent = message || (typeof BoxLeagueInstantSignup !== 'undefined' ? BoxLeagueInstantSignup.HELD_MESSAGE : "We'll review and email you shortly.");
+    heldEl.style.display = 'block';
+  }
+}
+
+function hideSelfServiceHeldNotice() {
+  const heldEl = document.getElementById('self-club-held');
+  if (heldEl) heldEl.style.display = 'none';
+}
+
+function applyInstantSignupOutcome(outcome, payload, result) {
+  if (outcome.action === 'redirect') {
+    try { sessionStorage.removeItem(SELF_SERVICE_INTENT_KEY); } catch (e) {}
+    hideSelfServiceVerificationNotice();
+    hideSelfServiceHeldNotice();
+    userHomeClub = { id: outcome.clubId, name: outcome.name || (payload && payload.name) || '', bookingUrl: (payload && payload.bookingUrl) || '' };
+    const stagingSuffix = SELF_SERVICE_EMULATOR_MODE ? '&emulator=1' : '';
+    window.location.assign(window.location.pathname + '?club=' + encodeURIComponent(outcome.slug) + stagingSuffix);
+    return true;
+  }
+  if (outcome.action === 'held') {
+    showSelfServiceHeldNotice(outcome.message);
+    return true;
+  }
+  if (outcome.action === 'slug_taken') {
+    const errorEl = document.getElementById('self-club-error');
+    if (errorEl) { errorEl.textContent = outcome.message; errorEl.style.display = 'block'; }
+    const slug = document.getElementById('self-club-name');
+    if (slug) slug.focus();
+    return true;
+  }
+  if (outcome.action === 'verify_email') {
+    showSelfServiceVerificationNotice((currentUser && currentUser.email) || '', { showContinue: true });
+    return true;
+  }
+  if (outcome.action === 'fallback') {
+    window.location.assign((typeof BoxLeagueInstantSignup !== 'undefined' && BoxLeagueInstantSignup.APPLY_FALLBACK_PATH) || '/apply.html?signup=fallback');
+    return true;
+  }
+  if (outcome.action === 'error') {
+    throw new Error(outcome.message || 'Club creation failed. Please try again.');
+  }
+  return false;
+}
+
 async function submitSelfServiceClub() {
   const errorEl = document.getElementById('self-club-error');
   const reviewEl = document.getElementById('self-service-review-note');
   const button = document.getElementById('self-club-submit');
   if (errorEl) { errorEl.style.display = 'none'; errorEl.textContent = ''; }
   if (reviewEl) reviewEl.style.display = 'none';
+  hideSelfServiceHeldNotice();
   let payload;
   try {
     payload = buildSelfServiceClubRequest({
@@ -5138,10 +5242,21 @@ async function submitSelfServiceClub() {
   try {
     if (button) { button.disabled = true; button.textContent = 'Creating club...'; }
     const token = await currentUser.getIdToken(true);
-    const response = await fetch(SELF_SERVICE_CREATE_ENDPOINT, {
-      method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    const headers = { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' };
+    if (isInstantSignupUiEnabled() && typeof BoxLeagueInstantSignup !== 'undefined') {
+      const extra = await BoxLeagueInstantSignup.getAppCheckHeaders(appCheck);
+      Object.assign(headers, extra);
+    }
+    const response = await fetch(activeClubCreateEndpoint(), {
+      method: 'POST', headers: headers, body: JSON.stringify(payload)
     });
     const result = await response.json().catch(function() { return {}; });
+    if (isInstantSignupUiEnabled() && typeof BoxLeagueInstantSignup !== 'undefined') {
+      const outcome = BoxLeagueInstantSignup.interpretInstantSignupResponse({
+        ok: response.ok, httpStatus: response.status, body: result
+      });
+      if (applyInstantSignupOutcome(outcome, payload, result)) return;
+    }
     if (!response.ok || !result.clubId || !result.slug) {
       const code = readSelfServiceFunctionErrorCode(result);
       if (code === 'EMAIL_NOT_VERIFIED') {
@@ -5200,6 +5315,115 @@ async function continueSelfServiceClubAfterVerify() {
   }
   selfServiceVerifyProceed = true;
   return submitSelfServiceClub();
+}
+
+const UNVERIFIED_EMAIL_WRITE_HINT = 'Please verify your email to do this. Check your inbox for the verification link.';
+let unverifiedEmailWriteHintShown = false;
+
+function isPermissionDeniedError(err) {
+  if (!err) return false;
+  const code = String(err.code || '').toUpperCase();
+  const message = String(err.message || '').toUpperCase();
+  return code.indexOf('PERMISSION_DENIED') !== -1
+    || message.indexOf('PERMISSION_DENIED') !== -1
+    || message.indexOf('PERMISSION DENIED') !== -1;
+}
+
+function isCurrentUserEmailUnverified(user) {
+  user = user || currentUser || (typeof auth !== 'undefined' && auth ? auth.currentUser : null);
+  return !!(user && user.uid && user.uid !== 'demo' && user.emailVerified === false);
+}
+
+function showUnverifiedEmailWriteHint() {
+  const box = document.getElementById('verify-email-write-hint');
+  const text = document.getElementById('verify-email-write-hint-text');
+  if (text) text.textContent = UNVERIFIED_EMAIL_WRITE_HINT;
+  if (box) box.style.display = 'block';
+  unverifiedEmailWriteHintShown = true;
+}
+
+function hideUnverifiedEmailWriteHint() {
+  const box = document.getElementById('verify-email-write-hint');
+  if (box) box.style.display = 'none';
+}
+
+function startUnverifiedWriteHintResendCooldown() {
+  const btn = document.getElementById('verify-email-write-resend');
+  if (!btn || !lastVerificationEmailAt) return;
+  const until = lastVerificationEmailAt + VERIFICATION_RESEND_WAIT_MS;
+  function tick() {
+    const remain = Math.ceil((until - Date.now()) / 1000);
+    if (remain <= 0) {
+      btn.disabled = false;
+      btn.textContent = 'Resend verification email';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Resend verification email (' + remain + 's)';
+    setTimeout(tick, 1000);
+  }
+  tick();
+}
+
+async function maybeHandleUnverifiedEmailWriteError(err, options) {
+  options = options || {};
+  if (!isPermissionDeniedError(err)) return false;
+  let user = currentUser || (typeof auth !== 'undefined' && auth ? auth.currentUser : null);
+  if (!user || user.uid === 'demo') return false;
+  try { if (typeof user.reload === 'function') await user.reload(); } catch (e) {}
+  user = currentUser || (typeof auth !== 'undefined' && auth ? auth.currentUser : null);
+  if (!isCurrentUserEmailUnverified(user)) return false;
+  if (!(options.once && unverifiedEmailWriteHintShown)) {
+    showUnverifiedEmailWriteHint();
+  }
+  if (options.errorEl) {
+    options.errorEl.textContent = UNVERIFIED_EMAIL_WRITE_HINT;
+    options.errorEl.style.display = 'block';
+  }
+  return true;
+}
+
+function reportUnverifiedEmailWriteError(err, options, fallback) {
+  return maybeHandleUnverifiedEmailWriteError(err, options || {}).then(function(handled) {
+    if (!handled && typeof fallback === 'function') fallback();
+  }).catch(function() {
+    if (typeof fallback === 'function') fallback();
+  });
+}
+
+function reportProfileSaveError(err, errEl) {
+  reportUnverifiedEmailWriteError(err, { errorEl: errEl }, function() {
+    errEl.textContent = 'Save failed: ' + err.message;
+    errEl.style.display = 'block';
+  });
+}
+
+async function resendUnverifiedEmailWriteHint() {
+  const btn = document.getElementById('verify-email-write-resend');
+  if (btn) btn.disabled = true;
+  const before = lastVerificationEmailAt;
+  await resendSelfServiceVerificationEmail();
+  if (lastVerificationEmailAt && (lastVerificationEmailAt !== before
+      || Date.now() - lastVerificationEmailAt < VERIFICATION_RESEND_WAIT_MS)) {
+    startUnverifiedWriteHintResendCooldown();
+    return;
+  }
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = 'Resend verification email';
+  }
+}
+
+async function refreshUnverifiedEmailWriteHint() {
+  const user = currentUser || (typeof auth !== 'undefined' && auth ? auth.currentUser : null);
+  if (!user) return;
+  try {
+    if (typeof user.reload === 'function') await user.reload();
+    if (typeof user.getIdToken === 'function') await user.getIdToken(true);
+  } catch (e) {
+    console.error('Verification refresh failed:', e);
+  }
+  if (!isCurrentUserEmailUnverified()) hideUnverifiedEmailWriteHint();
 }
 
 function showAuthError(msg) {
@@ -5479,7 +5703,10 @@ function saveProfile() {
       db.ref('/users/' + currentUser.uid + '/partners').set({
         doubles: window._userProfileCache.doublesPartner || '',
         mixed: window._userProfileCache.mixedPartner || ''
-      }).catch(function(e) { console.warn('[profile] save user-level partners failed', e); });
+      }).catch(function(e) {
+        console.warn('[profile] save user-level partners failed', e);
+        reportUnverifiedEmailWriteError(e, { once: true });
+      });
     }
   } catch (e) { console.warn('[profile] user-level partners cache error', e); }
 
@@ -5492,8 +5719,7 @@ function saveProfile() {
         closeProfile();
         document.getElementById('app-user-first').textContent = newName.split(' ')[0];
       }).catch(err => {
-        errEl.textContent = 'Save failed: ' + err.message;
-        errEl.style.display = 'block';
+        reportProfileSaveError(err, errEl);
       });
     } else {
       closeProfile();
@@ -5563,8 +5789,7 @@ function saveProfile() {
                 toast('Profile updated!');
                 closeProfile();
               }).catch(err => {
-                errEl.textContent = 'Save failed: ' + err.message;
-                errEl.style.display = 'block';
+                reportProfileSaveError(err, errEl);
               });
             });
           });
@@ -5573,8 +5798,7 @@ function saveProfile() {
             toast('Profile updated!');
             closeProfile();
           }).catch(err => {
-            errEl.textContent = 'Save failed: ' + err.message;
-            errEl.style.display = 'block';
+            reportProfileSaveError(err, errEl);
           });
         }
       });
@@ -5584,8 +5808,7 @@ function saveProfile() {
         toast('Profile updated!');
         closeProfile();
       }).catch(err => {
-        errEl.textContent = 'Save failed: ' + err.message;
-        errEl.style.display = 'block';
+        reportProfileSaveError(err, errEl);
       });
     }
   } else {
@@ -5752,6 +5975,7 @@ function onAuthSuccess() {
         if (FIREBASE_READY && currentUser) {
           db.ref('/users/' + currentUser.uid + '/homeClub').set(userHomeClub).catch(function(err){
             console.error('homeClub persist failed:', err);
+            reportUnverifiedEmailWriteError(err, { once: true });
           });
         }
         // v4.16.23: email-based pre-allocation. Scan this club's leagues for
@@ -6082,6 +6306,7 @@ function runEmailPreallocation(clubId, cb) {
         if (cb) cb(claimed.length);
       }).catch(function(err) {
         console.error('Pre-allocation write failed:', err);
+        reportUnverifiedEmailWriteError(err);
         if (cb) cb(0);
       });
     }).catch(function(err) {
@@ -7029,7 +7254,7 @@ function renderScopedLeagueList(clubId) {
     if (ids.length === 0) {
       box.innerHTML = '<div style="color:#6b7280;font-size:13px;padding:18px;text-align:center;background:#f9fafb;border:1px dashed #d1d5db;border-radius:10px">' +
         (isAdminHere
-          ? '<div style="margin-bottom:8px">No leagues yet.</div><a onclick="scopedCreateLeague()" style="color:#1d4ed8;cursor:pointer;font-weight:700;font-size:14px">+ Create the first league &rarr;</a>'
+          ? '<div style="margin-bottom:8px">No leagues yet.</div><button type="button" class="link-action" onclick="scopedCreateLeague()" style="color:#1d4ed8;font-weight:700;font-size:14px">+ Create the first league &rarr;</button>'
           : 'No leagues in this club yet. Ask your club organiser to set one up.') +
         '</div>';
       return;
@@ -7164,7 +7389,7 @@ function renderScopedMixInList(clubId) {
     var ids = Object.keys(games);
     if (ids.length === 0) {
       box.innerHTML = '<div style="color:#6b7280;font-size:13px;padding:14px;text-align:center;background:#f9fafb;border-radius:10px">No mix-in games scheduled. ' +
-        (isClubAdminFor(clubId) ? '<a onclick="enterMixInAsScopedClub()" style="color:#1d4ed8;cursor:pointer;font-weight:600">Schedule one &rarr;</a>' : 'Check back soon.') +
+        (isClubAdminFor(clubId) ? '<button type="button" class="link-action" onclick="enterMixInAsScopedClub()" style="color:#1d4ed8;font-weight:600">Schedule one &rarr;</button>' : 'Check back soon.') +
         '</div>';
       return;
     }
@@ -9017,7 +9242,9 @@ function joinAndEnterLeague(leagueId) {
     }).catch(err => {
       console.error('Join league error:', err);
       // v4.13.5: surface actual error — silent generic messages trained users to re-tap endlessly
-      toast('Could not join league: ' + (err && err.message ? err.message : 'please try again or contact support'));
+      reportUnverifiedEmailWriteError(err, null, function() {
+        toast('Could not join league: ' + (err && err.message ? err.message : 'please try again or contact support'));
+      });
     });
   }, err => {
     console.error('League lookup error:', err);
@@ -10287,6 +10514,7 @@ function showTab(t) {
   if (t === 'results') { renderStandings(); renderResultsList(); }
   if (t === 'open') { renderOpenMatches(); }
   if (t === 'setup') { renderGroups(); renderMembers(); try { renderScoringSystemPicker(); renderSeasonSchedulePlanner(); } catch (e) {} }
+  try { if (window.BoxLeaguePromos) window.BoxLeaguePromos.setView(t); } catch (e) {}
 
   // Trigger in-tab guide (replaces explainer modals for tabs that have guides)
   const guideTabId = (t === 'open' && mixInMode) ? 'open' : t;
@@ -11211,11 +11439,11 @@ function loadTemplate(type) {
   const singlesTemplate = type === 'singles';
   title.textContent = singlesTemplate ? 'Quick Add \u2014 All Players' : 'Quick Add \u2014 All Teams';
   info.innerHTML = singlesTemplate
-    ? 'One player per line.<br><strong>Example:</strong><br>Grant de Swardt<br>Mark Wilson<br>Sean Taylor'
-    : 'One team per line. Two players per team, comma-separated.<br><strong>Example:</strong><br>Grant de Swardt, James Smith<br>Mark Wilson, Dave Brown<br>Sean Taylor, Pete Adams';
+    ? 'One player per line.<br><strong>Example:</strong><br>Alex Taylor<br>Mark Wilson<br>Sean Taylor'
+    : 'One team per line. Two players per team, comma-separated.<br><strong>Example:</strong><br>Alex Taylor, James Smith<br>Mark Wilson, Dave Brown<br>Sean Taylor, Pete Adams';
   ta.placeholder = singlesTemplate
-    ? 'Grant de Swardt\nMark Wilson\nSean Taylor'
-    : 'Grant de Swardt, James Smith\nMark Wilson, Dave Brown\nSean Taylor, Pete Adams';
+    ? 'Alex Taylor\nMark Wilson\nSean Taylor'
+    : 'Alex Taylor, James Smith\nMark Wilson, Dave Brown\nSean Taylor, Pete Adams';
   ta.value = ''; ta.focus();
 }
 
@@ -13150,7 +13378,9 @@ function createOpenMatch() {
       renderOpenMatches();
     }).catch(err => {
       console.error('createOpenMatch error:', err);
-      toast('Could not create game: ' + (err && err.message ? err.message : 'try again'));
+      reportUnverifiedEmailWriteError(err, null, function() {
+        toast('Could not create game: ' + (err && err.message ? err.message : 'try again'));
+      });
     });
     return;
   }
@@ -13188,7 +13418,12 @@ function joinOpenMatch(matchId) {
       current.players = arr;
       return current;
     }, (err, committed) => {
-      if (err) { toast('Error joining — try again'); return; }
+      if (err) {
+        reportUnverifiedEmailWriteError(err, null, function() {
+          toast('Error joining — try again');
+        });
+        return;
+      }
       if (!committed) { toast('Could not join — game may be full'); return; }
       logAction('join_open_match', matchId);
       toast('You joined the game!');
@@ -13215,7 +13450,9 @@ function leaveOpenMatch(matchId) {
       toast('You left the game');
     }).catch(err => {
       console.error('leaveOpenMatch error:', err);
-      toast('Could not leave: ' + (err && err.message ? err.message : 'try again'));
+      reportUnverifiedEmailWriteError(err, null, function() {
+        toast('Could not leave: ' + (err && err.message ? err.message : 'try again'));
+      });
     });
     return;
   }
@@ -14574,7 +14811,7 @@ const Q_STEPS = [
     return qData.goal === 'create';
   }},
   { id: 'leagueName', question: 'What would you like to call your league?', hint: 'Give it a name your players will recognise.', type: 'input', placeholder: 'e.g. Mens Doubles 1, Tuesday Night Tennis', show: () => qData.goal === 'create' },
-  { id: 'playerName', question: 'What is your full name?', hint: 'Use your first and last name — this is how other players will see you in the league.', type: 'input', placeholder: 'e.g. Grant de Swardt' },
+  { id: 'playerName', question: 'What is your full name?', hint: 'Use your first and last name — this is how other players will see you in the league.', type: 'input', placeholder: 'e.g. Alex Taylor' },
   { id: 'partner', question: 'Who is your doubles partner?', hint: 'Enter their full name, or pick from the list if they\'ve already joined.', type: 'input', placeholder: 'e.g. James Smith', show: () => qData.goal === 'create' && qData.format === 'doubles' },
 ];
 
@@ -14923,7 +15160,7 @@ const TAB_GUIDES = {
           { label: 'Show me the full setup process', icon: '&#128161;', desc: 'Step-by-step guide to getting your league running', action: 'goto', goto: 1 },
         ]},
       { q: 'Step 1: Add Your Players', hint: 'First, add the players or teams who will be in your league.',
-        visual: '&#128101;', detail: 'Tap <strong>"+ Add Team"</strong> below. For doubles, enter the team name (e.g. "Grant & James") and both player names. For singles, just enter each player\'s name. You can also use <strong>Quick Add</strong> to paste multiple teams at once.',
+        visual: '&#128101;', detail: 'Tap <strong>"+ Add Team"</strong> below. For doubles, enter the team name (e.g. "Alex & James") and both player names. For singles, just enter each player\'s name. You can also use <strong>Quick Add</strong> to paste multiple teams at once.',
         options: [
           { label: 'What\'s next?', icon: '&#10145;&#65039;', desc: '', action: 'next' },
         ]},
@@ -15246,13 +15483,17 @@ function resetExplainers() {
 // v4.9.4: tour refreshed to mention the club sandbox link and organiser tools.
 const TOUR_STEPS = [
   { target: null, title: 'Welcome to BoxLeague Pro! \u{1F3BE}', text: "Let's take a quick tour to get you started. It only takes 30 seconds." },
-  { target: null, title: 'Your Club Link', text: "Every club on BoxLeague Pro has its own short link like ?club=east-grinstead-tennis. Players land straight on your club's welcome screen with everything they need. If your club isn't set up yet, tap Apply at /apply.html. Once the club is provisioned, we email the organiser a dedicated link and the on-screen guide leads you through setup.", icon: '\u{1F517}' },
+  { target: null, title: 'Your Club Link', text: "Every club on BoxLeague Pro has its own short link like ?club=east-grinstead-tennis. Players land straight on your club's welcome screen with everything they need. If your club isn't set up yet, tap Set up your club at /apply.html. Your club is set up automatically, usually within minutes, and we email you a dedicated link. The on-screen guide leads you through setup.", icon: '\u{1F517}' },
   { target: '#browse-options', title: 'Join or Add a League', text: 'Choose "Join a League" to find an existing league at your club, or if you have a club link, open it directly to see all your club\u2019s leagues in one place.' },
   { target: null, title: 'Quick Setup Wizard', text: "After joining or creating a league, a short wizard walks you through entering your name, picking your doubles partner (if it's a doubles league), and marking when you're free to play.", icon: '\u{2699}\u{FE0F}' },
   { target: null, title: 'Club Organiser Tools', text: 'If you\u2019re a club organiser, the scoped welcome screen shows a Club Organiser Tools panel with one-tap New League, Bulk Add Players, Manage Organisers, and Share Club Link.', icon: '\u{1F6E0}\u{FE0F}' },
   { target: null, title: 'Find & Book Matches', text: "Once players have marked their availability, Match Finder compares everyone and shows times when all players can play. Tap a slot to book instantly, then share the match details with the group.", icon: '\u{1F3BE}' },
   { target: null, title: "You're All Set! \u{1F3C6}", text: "That's it \u2014 no spreadsheets, no WhatsApp chaos. Tap the ? button any time for help." }
 ];
+if (typeof BoxLeagueInstantSignup !== 'undefined' && BoxLeagueInstantSignup.isInstantSignupUiEnabled()) {
+  TOUR_STEPS[1].text = BoxLeagueInstantSignup.TOUR_CLUB_LINK_TEXT;
+  BoxLeagueInstantSignup.applyInstantHelpCopy(document);
+}
 
 let tourStep = 0;
 let tourActive = false;

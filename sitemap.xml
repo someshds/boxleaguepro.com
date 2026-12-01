@@ -1,19 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://boxleaguepro.com/index.html</loc>
+    <loc>https://boxleaguepro.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://boxleaguepro.com/app.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://boxleaguepro.com/apply.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/how-to-run-a-tennis-box-league.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/how-to-run-a-padel-box-league.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/how-to-run-a-squash-box-league.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://boxleaguepro.com/privacy.html</loc>
@@ -24,5 +37,33 @@
     <loc>https://boxleaguepro.com/terms.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/box-league-match-scheduling.html</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/box-league-scoring-and-standings.html</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/how-to-run-a-badminton-box-league.html</loc>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/how-to-run-a-racketball-box-league.html</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/box-league-vs-ladder.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/box-league-promotion-and-relegation.html</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://boxleaguepro.com/blog/box-league-size.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
