@@ -66,3 +66,24 @@ test('squash box league guide has SEO, image, privacy and internal links', () =>
   assert.match(homepage, new RegExp(guideUrl.replaceAll('/', '\\/')));
   assert.match(sitemap, /https:\/\/boxleaguepro\.com\/blog\/how-to-run-a-squash-box-league\.html/);
 });
+
+test('what is a box league pillar page has SEO, FAQ schema, privacy and internal links', () => {
+  const guideUrl = '/blog/what-is-a-box-league.html';
+  const html = fs.readFileSync(path.join(root, 'blog', 'what-is-a-box-league.html'), 'utf8');
+  const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  assert.match(html, /<title>What Is a Box League\?/);
+  assert.match(html, /rel="canonical" href="https:\/\/boxleaguepro\.com\/blog\/what-is-a-box-league\.html"/);
+  assert.match(html, /"@type": "Article"/);
+  assert.match(html, /"@type": "FAQPage"/);
+  assert.match(html, /src="\/privacy-consent\.js"/);
+  assert.match(html, /id="cookie-consent"/);
+  assert.match(html, /href="\/apply\.html"/);
+  assert.match(html, /href="\/app\.html\?club=demo-club"/);
+  for (const sport of ['tennis', 'padel', 'squash', 'racketball', 'badminton']) {
+    assert.match(html, new RegExp(`href="/blog/how-to-run-a-${sport}-box-league\\.html"`));
+  }
+  assert.doesNotMatch(html, /AI Fusion|promos\.js/i);
+  assert.match(homepage, new RegExp(guideUrl.replaceAll('/', '\\/')));
+  assert.match(sitemap, /https:\/\/boxleaguepro\.com\/blog\/what-is-a-box-league\.html/);
+});
